@@ -25,12 +25,12 @@ export async function load({ cookies, depends, params }) {
 	if (start) q.set("start", str(start * 1000));
 	if (end) q.set("end", str(end * 1000));
 
-	const { count, payments, incoming, outgoing } = await get(
+    const { count, payments, incoming, outgoing, groupedByAsset } = await get(
 		`/payments?${str(q)}`,
 		auth(cookies),
 	);
 
 	const pages = new Array(Math.ceil(count / limit));
 
-	return { payments, page, pages, start, end, incoming, outgoing };
+    return { payments, page, pages, start, end, incoming, outgoing, groupedByAsset };
 }

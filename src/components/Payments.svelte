@@ -93,13 +93,18 @@
             {:else if p.type === types.bitcoin}
               <iconify-icon noobserver icon="logos:bitcoin" class="text-3xl"
               ></iconify-icon>
-            {:else if p.type === types.liquid}
-              <div class="my-auto">
+            {:else if p.type?.startsWith("liquid")}
+              <div class="my-auto flex items-center gap-1">
                 <img
                   src="/images/liquid.svg"
                   class="w-10 border-4 border-transparent"
                   alt="Liquid"
                 />
+                {#if p.type === "liquid:usdt"}
+                  <span class="text-sm">USDT</span>
+                {:else if p.type === "liquid:depix"}
+                  <span class="text-sm">DEPIX</span>
+                {/if}
               </div>
             {/if}
 

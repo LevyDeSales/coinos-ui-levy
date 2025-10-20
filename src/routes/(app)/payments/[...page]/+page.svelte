@@ -17,6 +17,7 @@
     payments,
     incoming,
     outgoing,
+    groupedByAsset,
     pages,
     page: p,
   } = $derived(data);
@@ -252,6 +253,21 @@
         {/if}
       {/each}
     </div>
+
+    {#if groupedByAsset}
+      <div class="mt-4">
+        <h3 class="text-center text-2xl">{$t("payments.byAsset")}</h3>
+        <div class="grid grid-cols-3 w-full text-center text-lg">
+          {#each Object.keys(groupedByAsset) as asset}
+            <span class="text-left text-base text-secondary">{asset}</span>
+            <span class="text-base text-secondary"></span>
+            <span class="text-right text-base">
+              <b>{s(Math.abs(groupedByAsset[asset]?.amount || 0), loc(user))}</b>
+            </span>
+          {/each}
+        </div>
+      </div>
+    {/if}
   </div>
 
   {#if payments.length}
