@@ -45,11 +45,12 @@
   let [txid, vout] = $derived(amount > 0 ? ref.split(":") : [hash]);
   let a = $derived(Math.abs(amount));
 
+  let baseType = $derived(type?.split(":")[0] || type);
   let expl = $derived(
     {
       bitcoin: PUBLIC_EXPLORER,
       liquid: PUBLIC_LIQUID_EXPLORER,
-    }[type],
+    }[baseType],
   );
 
   let print = async () => {
@@ -194,7 +195,7 @@
     </div>
   {/if}
 
-  {#if type === "bitcoin" || type === "liquid"}
+  {#if baseType === "bitcoin" || baseType === "liquid"}
     <div>
       <span class="text-lg text-secondary">Txid</span>
       <div class="flex">

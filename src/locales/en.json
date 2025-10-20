@@ -522,7 +522,8 @@
 		"fundsClaimed": "Funds claimed!",
 		"print": "Print",
 		"onlyLbtc": "We only support",
-		"dontDeposit": "Please don't deposit other Liquid assets"
+		"dontDeposit": "Please don't deposit other Liquid assets",
+		"byAsset": "By asset"
 	},
 	"items": {
 		"add": "Add item",

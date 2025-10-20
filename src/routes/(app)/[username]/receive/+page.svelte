@@ -118,10 +118,10 @@
   let toggleMemo = () => (settingMemo = !settingMemo);
 
   let link = $derived(
-    [types.bitcoin, types.liquid].includes(type) ? text : `lightning:${text}`,
+    type?.startsWith("liquid") || type === types.bitcoin ? text : `lightning:${text}`,
   );
   let txt = $derived(
-    [types.bitcoin, types.liquid].includes(type) ? hash : text,
+    type?.startsWith("liquid") || type === types.bitcoin ? hash : text,
   );
 
   onMount(() => {

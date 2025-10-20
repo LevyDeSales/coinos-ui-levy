@@ -367,6 +367,31 @@ export const types = {
 	bolt12: "bolt12",
 };
 
+// Helpers for handling extended payment types like "liquid:usdt"
+// These helpers improve readability and centralize string handling
+export const getBaseType = (paymentType: string | undefined): string => {
+    if (!paymentType) return "";
+    const [baseType] = paymentType.split(":");
+    return baseType;
+};
+
+export const isTypeOf = (paymentType: string | undefined, baseType: string): boolean => {
+    if (!paymentType) return false;
+    return getBaseType(paymentType) === baseType;
+};
+
+export const isLiquidType = (paymentType: string | undefined): boolean =>
+    isTypeOf(paymentType, types.liquid);
+
+export const getTickerFromType = (paymentType: string | undefined): string | null => {
+    if (!paymentType) return null;
+    const parts = paymentType.split(":");
+    return parts.length > 1 ? parts[1] : null;
+};
+
+// Tokens are only enabled on mainnet per backend policy
+export const tokensAreEnabled: boolean = PUBLIC_COINOS_NETWORK === "bitcoin";
+
 export const ease = (t: number): number =>
 	t < 0.5 ? 8 * t * t * t * t : 1 - 8 * --t * t * t * t;
 

@@ -1,5 +1,5 @@
 <script>
-  import { types } from "$lib/utils";
+  import { types, tokensAreEnabled } from "$lib/utils";
   import { page } from "$app/stores";
   import { amountPrompt } from "$lib/store";
   let {
@@ -166,6 +166,30 @@
       <img src="/images/liquid.svg" class="w-8" alt="Liquid" />
       <div class="my-auto text-lg">Liquid</div>
     </button>
+
+    {#if tokensAreEnabled}
+      <button
+        class="btn flex-nowrap !w-auto grow"
+        class:bg-base-300={type === "liquid:usdt"}
+        class:text-secondary={type === "liquid:usdt"}
+        class:hidden={activeOnly && type !== "liquid:usdt"}
+        onclick={() => (activeOnly ? toggleType() : setType("liquid:usdt"))}
+      >
+        <img src="/images/liquid.svg" class="w-8" alt="USDT on Liquid" />
+        <div class="my-auto text-lg">USDT</div>
+      </button>
+
+      <button
+        class="btn flex-nowrap !w-auto grow"
+        class:bg-base-300={type === "liquid:depix"}
+        class:text-secondary={type === "liquid:depix"}
+        class:hidden={activeOnly && type !== "liquid:depix"}
+        onclick={() => (activeOnly ? toggleType() : setType("liquid:depix"))}
+      >
+        <img src="/images/liquid.svg" class="w-8" alt="DEPIX on Liquid" />
+        <div class="my-auto text-lg">DEPIX</div>
+      </button>
+    {/if}
   </div>
 
   <div></div>
